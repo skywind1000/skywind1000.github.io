@@ -8,10 +8,16 @@
   **글 하나를 볼 때도 "전체 글" 이 켜져야 합니다.** /posts/2026-09-03-.../ 은
   주소가 정확히 같지 않으니 접두어로 봅니다. 홈은 접두어로 보면 모든 주소가
   "/" 로 시작해 늘 켜지므로 `.IsHome` 으로 따로 판정합니다.
+
+  **상설 페이지(/seasonality/ 등)를 볼 때는 "참고 자료" 가 켜집니다.** 주소가
+  /data/ 아래가 아니어서 접두어로는 잡히지 않습니다. 상설 페이지는 머리말의
+  sourcePack 경로에 "/standalone/" 이 들어 있습니다(data.html 과 같은 판정).
 */ -}}
 
 {{- $cur := .RelPermalink -}}
 {{- $home := "/" | relURL -}}
+{{- $data := "/data/" | relURL -}}
+{{- $standalone := in (.Params.sourcePack | default "") "/standalone/" -}}
 
 <header class="site-header">
   <div class="container header-inner">
@@ -31,7 +37,7 @@
     <nav class="site-nav">
       {{- range .Site.Menus.main }}
       {{- $url := .URL | relURL }}
-      {{- $active := cond (eq $url $home) $.IsHome (hasPrefix $cur $url) }}
+      {{- $active := cond (eq $url $home) $.IsHome (or (hasPrefix $cur $url) (and $standalone (eq $url $data))) }}
       <a href="{{ $url }}"{{ if $active }} class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end }}
     </nav>

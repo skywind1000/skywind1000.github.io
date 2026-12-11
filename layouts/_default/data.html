@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- /*
+  참고 자료 (/data/) — 같은 주소를 갱신하는 상설 페이지 목록.
+
+  상설 페이지를 손으로 적지 않고 자동으로 모읍니다. 에이전트의 발행기가
+  상설 페이지 머리말에 `sourcePack: "blog/output/standalone/<키>/pack.json"`
+  을 적으므로, 그 경로에 "/standalone/" 이 든 페이지가 상설 페이지입니다.
+  새 상설 페이지가 생겨도 여기는 고칠 것이 없습니다 — 첫 발행과 함께 목록에
+  올라옵니다.
+
+  이름은 제목이 아니라 분류(categories 첫 값)를 씁니다. 제목은 달마다 그달
+  숫자로 바뀌어("12월은 어떤 달이었나 — …") 목록에서 같은 페이지를 알아보기
+  어렵습니다. 그달 숫자는 설명 줄에 나옵니다.
+*/ -}}
+{{- $pages := slice -}}
+{{- range site.RegularPages -}}
+  {{- if in (.Params.sourcePack | default "") "/standalone/" -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+
+<header class="list-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+</header>
+
+<ul class="post-list">
+  {{- range sort $pages "RelPermalink" }}
+  {{- $name := .Title }}
+  {{- with .Params.categories }}{{ $name = index . 0 }}{{ end }}
+  <li class="post-list-item">
+    <div class="post-list-main">
+      <a href="{{ .RelPermalink }}">
+        <span class="post-list-title">{{ $name }}</span>
+        <span class="post-list-date">{{ .Lastmod.Format "2006-01-02" }} 갱신</span>
+      </a>
+      {{ with .Description }}<p class="post-list-desc">{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{- else }}
+  <li class="post-list-item">아직 갱신된 참고 페이지가 없습니다.</li>
+  {{- end }}
+</ul>
+{{ end }}

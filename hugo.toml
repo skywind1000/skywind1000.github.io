@@ -104,9 +104,12 @@ copyright = "이 사이트의 표·차트·통계는 자체 수집 데이터베�
     url = "/posts/"
     weight = 2
   # 상설 페이지 — 날짜순 글이 아니라 같은 주소를 갱신하는 참고 자료입니다.
+  # 페이지마다 메뉴를 하나씩 두면 상설 페이지가 늘 때마다 메뉴가 길어져
+  # 모바일에서 두 줄로 넘어갑니다. 목록 페이지(/data/) 하나로 모으고,
+  # 목록은 레이아웃이 상설 페이지를 찾아 자동으로 채웁니다(layouts/_default/data.html).
   [[menu.main]]
-    name = "계절성"
-    url = "/seasonality/"
+    name = "참고 자료"
+    url = "/data/"
     weight = 3
   [[menu.main]]
     name = "소개"
